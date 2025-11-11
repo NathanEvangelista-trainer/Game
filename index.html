@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 1: Video and Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background-color: #f5f5f5;
+  }
+  a.button {
+    text-decoration: none;
+    color: white;
+    background-color: #4CAF50;
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-size: 18px;
+    display: inline-block;
+    margin-top: 20px;
+  }
+  #formLink {
+    margin-top: 30px;
+    font-size: 20px;
+    display: none; /* hidden until timer ends */
+  }
+  #countdown {
+    font-size: 18px;
+    margin-top: 20px;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<h1>Watch the video completely to access the form</h1>
+
+<!-- Video link -->
+<p>
+  <a class="button" href="https://drive.google.com/file/d/1lCyCyxyN8LPNpq9LgTpAD_Um_fD3kXDk/view?usp=sharing" target="_blank">
+    Click here to watch the video
+  </a>
+</p>
+
+<!-- Countdown -->
+<div id="countdown">Form will be available in 1:00</div>
+
+<!-- Form link (appears after 1 minute) -->
+<div id="formLink">
+  <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSed0JaigUSDixFkDKv4ePFTbTQ3lyNTJSXqbG0QZkQ1gaRsww/viewform?usp=sharing&ouid=114880670185705612156" target="_blank">
+    Click here to fill the form
+  </a>
+</div>
+
+<script>
+// Time in seconds before form link appears
+let remaining = 60; // 1 minute
+const countdownEl = document.getElementById('countdown');
+const formLink = document.getElementById('formLink');
+
+// Update countdown every second
+const timer = setInterval(() => {
+  let minutes = Math.floor(remaining / 60);
+  let seconds = remaining % 60;
+  countdownEl.textContent = `Form will be available in ${minutes}:${seconds.toString().padStart(2,'0')}`;
+  remaining--;
+
+  if (remaining < 0) {
+    clearInterval(timer);
+    countdownEl.style.display = 'none';
+    formLink.style.display = 'block';
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
